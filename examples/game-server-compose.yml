@@ -1,0 +1,22 @@
+# Example: how to mark game servers so the dashboard gives them
+# Save & stop / Force stop and join info (addresses + password).
+services:
+  minecraft:
+    image: itzg/minecraft-server
+    ports: ["25565:25565"]
+    environment:
+      EULA: "TRUE"
+    labels:
+      homelab.game: "true"
+      homelab.stop-timeout: "90"        # seconds it may take to save on stop (default 60)
+
+  valheim:
+    image: lloesche/valheim-server
+    ports: ["2456-2457:2456-2457/udp"]
+    environment:
+      SERVER_NAME: "mees"
+      SERVER_PASS: "change-me-please"
+    labels:
+      homelab.game: "true"
+      homelab.password-env: "SERVER_PASS"   # the dashboard shows this env var as the join password
+      homelab.public: "true"                # you port-forwarded it, so it's joinable from the internet

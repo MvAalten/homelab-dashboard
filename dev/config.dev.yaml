@@ -1,0 +1,13 @@
+# Config for running against dev/mock_homelab.py
+proxmox:
+  url: http://127.0.0.1:9006
+  token_id: dashboard@pve!dashboard
+  verify_ssl: false
+
+docker_discovery:
+  tag: docker
+  port: 2375
+
+storage_types:
+  tank-hdd: HDD
+  local-ssd: SSD

@@ -1,0 +1,19 @@
+# Run this on the VM/LXC where the dashboard should live.
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      CONFIG_PATH: /config/config.yaml
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      # Bind to your LAN (or Tailscale) IP so nothing else can reach it, e.g. DASHBOARD_BIND=192.168.2.60
+      - "${DASHBOARD_BIND:-0.0.0.0}:8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

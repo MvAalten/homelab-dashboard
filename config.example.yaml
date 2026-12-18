@@ -1,0 +1,32 @@
+# Copy to config.yaml and adjust. Secrets go in .env, not here.
+
+proxmox:
+  url: https://192.168.2.50:8006        # your Proxmox host
+  token_id: dashboard@pve!dashboard     # user@realm!tokenname
+  verify_ssl: false                     # true if Proxmox has a real certificate
+
+# Docker VMs/LXCs are found by themselves: give them this tag in Proxmox
+# (VM -> Summary -> pencil next to Tags). Set tag: "" to turn this off.
+docker_discovery:
+  tag: docker
+  port: 2375          # where docker-socket-proxy listens on each Docker VM
+
+# Docker hosts that aren't Proxmox guests (optional)
+# docker_hosts:
+#   - name: raspberry
+#     url: tcp://192.168.2.80:2375
+
+# Proxmox can't always tell SSD from HDD (old disks show as "unknown").
+# Pools with "ssd"/"hdd"/"nvme" in their name are guessed; set the rest here.
+storage_types:
+  local: SSD
+  local-lvm: SSD
+  hdd: HDD
+
+# Containers you never want to see or touch from the dashboard
+hidden_containers:
+  - docker-socket-proxy
+
+# Optional: show Tailscale names/IPs. Needs TAILSCALE_API_KEY in .env
+# tailscale:
+#   tailnet: your-tailnet-name   # or "-" for your default tailnet
