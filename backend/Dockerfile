@@ -5,6 +5,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
+# readable even when the files were checked out with a strict umask
+RUN chmod -R a+rX /app
 
 RUN useradd --create-home appuser
 USER appuser
